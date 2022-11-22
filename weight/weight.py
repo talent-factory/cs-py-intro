@@ -22,7 +22,7 @@ class Weight:
     arithmetische Operationen zulassen.
     """
 
-    def __init__(self, payload: 0.0, unit: WeightUnit = WeightUnit.KILO) -> None:
+    def __init__(self, payload: str = 0.0, unit: WeightUnit = WeightUnit.KILO) -> None:
         """
         Instanziieren eines Geldobjektes.
 
@@ -83,6 +83,6 @@ if __name__ == '__main__':
     weight = weight.convert_to_kg()
 
     weight1 = Weight(1.1, WeightUnit.GRAMM)
-    weight2 = Weight(2.3, WeightUnit.KILO)
+    weight2 = Weight(2.3, WeightUnit.GRAMM)
 
     print(weight1 + weight2)
