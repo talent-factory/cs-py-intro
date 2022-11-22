@@ -10,8 +10,8 @@ and time
    Press STOP to exit the program!
   ------------------------------------
 """
-from datetime import datetime
 from turtle import *
+from datetime import datetime
 
 
 def jump(distanz, winkel=0):
