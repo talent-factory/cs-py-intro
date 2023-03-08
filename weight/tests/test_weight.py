@@ -15,3 +15,8 @@ class TestWeight(unittest.TestCase):
         weight = Weight()
         assert weight.payload == Decimal('0.00')
         assert weight.unit == WeightUnit.KILO
+
+    def test_add(self):
+        weight = Weight('1.2') + Weight('1.2')
+        assert weight.payload == Decimal('2.40')
+        assert weight.unit == WeightUnit.KILO
