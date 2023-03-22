@@ -1,6 +1,7 @@
 class Roboter:
 
     def say_hello(self):
+        pass
 
 
 if __name__ == "__main__":
