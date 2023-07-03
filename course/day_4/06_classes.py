@@ -1,3 +1,4 @@
+# noinspection PyMethodMayBeStatic
 class Person:
 
     def say_hello(self):
@@ -5,8 +6,13 @@ class Person:
 
 
 if __name__ == '__main__':
-    peter = Person()
-    marie = Person()
-    print(peter == marie)
 
-    print(type(peter))
+    x = 5
+    p = Person()
+    # marie = Person()
+    #
+    # marie.say_hello()
+    # print(peter == marie)
+
+    print(type(x))
+    print(type(p))

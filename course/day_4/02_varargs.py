@@ -3,5 +3,5 @@ def mean(first, *more_value):
     return (first + sum(more_value)) / (1 + len(more_value))
 
 
-list = [1, 2, 3, 4, 5, 6, 7]
-print(f'Mean {list} → {mean(*list)}')
+my_list = [1, 2, 3, 4, 5, 6, 7]
+print(f'Mean {my_list} → {mean(*my_list)}')
