@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-import string;
+import string
 
 SHIFT = 3
 choice = input("would you like to encode or decode? ")

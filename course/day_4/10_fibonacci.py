@@ -6,7 +6,7 @@ def fib(n):
 
 
 def fiblist(n):
-    fib = [0, 1]
+    array = [0, 1]
     for i in range(1, n):
-        fib += [fib[-1] + fib[-2]]
-    return fib
+        array += [array[-1] + array[-2]]
+    return array

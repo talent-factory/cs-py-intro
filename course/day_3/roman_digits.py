@@ -10,7 +10,7 @@ roman_digits = {
     'M': 1000
 }
 
-decimal = 0
+    decimal = 0
 previous_value = 0
 
 for char in roman_number:
@@ -19,6 +19,11 @@ for char in roman_number:
             decimal -= previous_value
         else:
             decimal += previous_value
+
+    else:
+        print(f'Ungültiges Zeichen in der Eingabe: {char}')
+        exit()
+
     previous_value = roman_digits[char]
 
 decimal += previous_value

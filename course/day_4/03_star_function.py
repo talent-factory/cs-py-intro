@@ -11,4 +11,5 @@ f(*p)
 def g(*args):
     return args
 
+
 g(1, 2, 3, 4)
