@@ -9,6 +9,7 @@ class Currency:
     CHF = None
     EUR = None
     USD = None
+    GBP = None
 
     def __init__(self, currency_name, currency_rate, decimal_precision, sub_unit):
         self.__currency_name = currency_name
