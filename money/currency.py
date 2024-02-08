@@ -21,6 +21,10 @@ class Currency:
         return self.__currency_name
 
     @property
+    def name(self):
+        return self.__currency_name
+
+    @property
     def currency_rate(self) -> Decimal:
         return Decimal(self.__currency_rate)
 

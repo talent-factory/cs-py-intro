@@ -3,7 +3,7 @@ from decimal import Decimal, ROUND_HALF_UP
 from babel.numbers import format_currency
 
 from money.currency import Currency
-from money.exceptions import InvalidAmountError, CurrencyMismatchError, InvalidOperandError
+from money.exceptions import InvalidAmountError, CurrencyMismatchError
 
 
 class Money:

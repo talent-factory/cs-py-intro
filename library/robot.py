@@ -51,22 +51,22 @@ class Robot(object):
         return self.__orientation
 
     @orientation.setter
-    def orientation(self, o):
-        """ Mit der Methode new_ox  rientation ädern wir die Orientierung
+    def orientation(self, orientation):
+        """ Mit der Methode orientation ändern wir die Orientierung
         des Roboters.
 
-        o has to be in {"north","south","west","east"}
+        orientation has to be in {"north","south","west","east"}
 
         Falls eine unbekannte Orientierung übergeben wird, wird der
         Roboter nicht bewegt.
         """
 
-        if o in {"north", "south", "west", "east"}:
-            self.__orientation = o
+        if orientation in {"north", "south", "west", "east"}:
+            self.__orientation = orientation
 
     @property
     def position(self):
-        """Liefert eine 2er-Liste mit [x,y] zurück."""
+        """Liefert eine 2er-Liste mit [x, y] zurück."""
 
         return self.position
 
