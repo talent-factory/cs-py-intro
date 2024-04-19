@@ -39,3 +39,5 @@ for value in ('Daniel', 'Anna', 'Peter', 'Reittier'):
     print(value, is_palindrome_4(value))
     print(value, is_palindrome_5(value))
 
+
+
