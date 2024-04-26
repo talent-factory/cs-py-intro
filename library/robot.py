@@ -2,11 +2,19 @@
 Roboterklasse zur Positionsbeschreibung und Veränderung von Objekten
 in einem zweidimensionalen Koordinatennsystem.
 """
+from enum import Enum
+
+
+class Orientation(Enum):
+    NORTH = "north"
+    SOUTH = "south"
+    EAST = "east"
+    WEST = "west"
 
 
 class Robot(object):
 
-    def __init__(self, position=None, orientation="north", name="marvin"):
+    def __init__(self, position=None, orientation=Orientation.NORTH, name="marvin"):
         if position is None:
             position = [0, 0]
         self.__position = position
@@ -15,7 +23,7 @@ class Robot(object):
 
     def __str__(self):
         """ Stringdarstellung einer Instanz  """
-        return f'{self.__name} faces {self.__orientation} at position {self.__position}'
+        return f'{self.__name} faces {self.__orientation.value} at position {self.__position}'
 
     def __repr__(self):
         return f'{__class__.__name__}({self.__position}, \'{self.__orientation}\', \'{self.__name}\')'
@@ -32,13 +40,13 @@ class Robot(object):
 
         """
 
-        if self.__orientation == "north":
+        if self.__orientation == Orientation.NORTH:
             self.__position[1] += distance
-        elif self.__orientation == "south":
+        elif self.__orientation == Orientation.SOUTH:
             self.__position[1] -= distance
-        elif self.__orientation == "west":
+        elif self.__orientation == Orientation.WEST:
             self.__position[0] -= distance
-        elif self.__orientation == "east":
+        elif self.__orientation == Orientation.EAST:
             self.__position[0] -= distance
 
     @property
@@ -51,7 +59,7 @@ class Robot(object):
         return self.__orientation
 
     @orientation.setter
-    def orientation(self, orientation):
+    def orientation(self, orientation: Orientation):
         """ Mit der Methode orientation ändern wir die Orientierung
         des Roboters.
 
@@ -61,8 +69,7 @@ class Robot(object):
         Roboter nicht bewegt.
         """
 
-        if orientation in {"north", "south", "west", "east"}:
-            self.__orientation = orientation
+        self.__orientation = orientation
 
     @property
     def position(self):
@@ -100,11 +107,11 @@ if __name__ == "__main__":
     von eigenen Modulen/Libraries aufzeigen wollen. 
     """
 
-    my_robot = Robot([3, 4], "north", "Marvin")
+    my_robot = Robot([3, 4], Orientation.NORTH, "Marvin")
     print(my_robot)
 
     my_robot.move(10)
-    my_robot.orientation = "west"
+    my_robot.orientation = Orientation.WEST
     my_robot.move(7)
     print(my_robot)
 
