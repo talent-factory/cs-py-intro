@@ -9,6 +9,7 @@ print(x / y)
 # Hier ein anderes Beispiel
 while True:
     zahl = input('Bitte eine Zahl eingeben: ')
+    print(type(zahl))
     zahl = int(zahl)
 
 # Besser...
@@ -18,9 +19,23 @@ while True:
         zahl = int(zahl)
     except ValueError as e:
         print(f'Fehler: {e}')
+    finally:
+        print(f'Finally..')
+
 
 # Spezielle Variable `nan`
+# noinspection PyUnreachableCode
 from math import nan
 
 x, y = 1, nan
 print(x / y)
+
+x = [1, 2, 3]
+
+print(x)
+
+
+class Roboter:
+
+    def say_hello(self):
+        print("Hello")

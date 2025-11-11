@@ -12,7 +12,7 @@ from math import factorial
 
 level = int(input('Input level: '))
 
-for i in range(level):
-    print('\n', ' ' * (level - i + 1), end='')
-    for j in range(i + 1):
-        print(factorial(i) // (factorial(j) * factorial(i - j)), end=' ')
+for n in range(level):
+    print('\n', ' ' * (level - n + 1), end='')
+    for k in range(n + 1):
+        print(factorial(n) // (factorial(k) * factorial(n - k)), end=' ')

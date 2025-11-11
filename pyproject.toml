@@ -1,0 +1,19 @@
+[project]
+name = "cs-py-intro"
+version = "1.0.0"
+description = "Einführung in Python"
+authors = [
+    {name = "Daniel Senften",email = "daniel.senften@talent-factory.ch"}
+]
+license = {text = "MIT"}
+readme = "README.md"
+requires-python = ">3.10"
+dependencies = [
+    "jupyter (>=1.1.1,<2.0.0)",
+    "numpy (>=2.2.4,<3.0.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

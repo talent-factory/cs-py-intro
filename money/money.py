@@ -3,8 +3,7 @@ from decimal import Decimal, ROUND_HALF_UP
 from babel.numbers import format_currency
 
 from money.currency import Currency
-from money.currency import CurrencyHelper
-from money.exceptions import InvalidAmountError, CurrencyMismatchError, InvalidOperandError
+from money.exceptions import InvalidAmountError, CurrencyMismatchError
 
 
 class Money:
@@ -19,7 +18,7 @@ class Money:
 
     def convert_to_chf(self) -> 'Money':
         """Normalizes (CHF) the current money object """
-        amount = self._amount * CurrencyHelper.currency_rate_for(self._currency)
+        amount = self._amount * self._currency.currency_rate
         amount = self._round(amount, Currency.CHF)
         return Money(amount, Currency.CHF)
 
@@ -40,6 +39,7 @@ class Money:
         """
 
         if self.currency != other.currency:
+            # noinspection PyMethodFirstArgAssignment
             self = self.convert_to_chf()
             other = other.convert_to_chf()
 
@@ -66,11 +66,8 @@ class Money:
 
     @staticmethod
     def _round(amount: Decimal, currency: Currency) -> Decimal:
-        sub_units = CurrencyHelper.sub_unit_for_currency(currency)
+        sub_units = currency.sub_unit
         # rstrip is necessary because quantize treats 1. differently from 1.0
-        rounded_to_subunits = amount.quantize(Decimal(str(1 / sub_units).rstrip('0')),
-                                              rounding=ROUND_HALF_UP)
-        decimal_precision = CurrencyHelper.decimal_precision_for_currency(currency)
-        return rounded_to_subunits.quantize( \
-            Decimal(str(1 / (10 ** decimal_precision)).rstrip('0')), \
-            rounding=ROUND_HALF_UP)
+        rounded_to_subunits = amount.quantize(Decimal(str(1 / sub_units).rstrip('0')), rounding=ROUND_HALF_UP)
+        decimal_precision = currency.decimal_precision
+        return rounded_to_subunits.quantize(Decimal(str(1 / (10 ** decimal_precision)).rstrip('0')), rounding=ROUND_HALF_UP)

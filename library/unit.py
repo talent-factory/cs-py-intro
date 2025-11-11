@@ -105,8 +105,8 @@ if __name__ == "__main__":
     """
 
     x = Length(4)
-    print(x)
-    print(repr(x))
+    print(x)         # __str__()
+    print(repr(x))   # __repr__()
     print(x + 5.6)
     print(7 + x)
     x += Length(4, "yd")

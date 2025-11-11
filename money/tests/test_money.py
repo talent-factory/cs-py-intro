@@ -18,6 +18,7 @@ class TestMoney(unittest.TestCase):
         assert money.amount == Decimal('1')
         assert money.currency == Currency.USD
 
+    def test_construction_invalid_amount(self):
         with self.assertRaises(InvalidAmountError):
             Money('3.956', Currency.USD)
 

@@ -1,15 +1,16 @@
 def pascal(n):
     if n == 1:
-        return [1]
+        return [[1]]
     else:
-        line = [1]
-        previous_line = pascal(n - 1)
-        print(previous_line)
-        for i in range(len(previous_line) - 1):
-            line.append(previous_line[i] + previous_line[i + 1])
+        triangle = pascal(n - 1)
+        previous_line = triangle[-1]
+        new_line = [1]
+        for col in range(len(previous_line) - 1):
+            new_line += [previous_line[col] + previous_line[col + 1]]
+        new_line += [1]
+        triangle.append(new_line)
 
-        line += [1]
-    return line
+    return triangle
 
 
-print(pascal(7))
+print(pascal(5))

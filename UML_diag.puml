@@ -1,0 +1,16 @@
+@startuml
+
+class Person {
+- vorname: str
+- nachname: str
+- geburtsdatum: datetime
++ print_name(): void
+}
+
+class Angestellter {
+- personalnummer: int
+}
+
+Person <|-- Angestellter
+
+@enduml
